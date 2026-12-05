@@ -20,6 +20,31 @@ const { title, description, type, date, updated } = Astro.props;
   <head>
     <Head title={title} description={description} type={type} date={date} updated={updated} />
     <ClientRouter />
+    <script>
+      if (location.hostname === 'blog.laifuyou.com') {
+        const measurementId = 'G-5RTYGNLL9N';
+        const analytics = window as Window & {
+          dataLayer?: IArguments[];
+          gtag?: (...args: unknown[]) => void;
+        };
+        const dataLayer = (analytics.dataLayer ??= []);
+        const gtag = (analytics.gtag = function (..._args: unknown[]) {
+          dataLayer.push(arguments);
+        });
+
+        gtag('js', new Date());
+        gtag('config', measurementId, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+        script.referrerPolicy = 'origin';
+        document.head.append(script);
+      }
+    </script>
   </head>
   <body>
     <Header />
